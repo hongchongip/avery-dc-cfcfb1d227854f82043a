@@ -1208,9 +1208,19 @@
       return ALL_ITEMS.slice(start, end);
     }
 
+    function shuffleItems(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+      }
+      return a;
+    }
     function startRound(spec, speakNow) {
       lastBatchSpec = spec;
-      deck = itemsForSpec(spec);
+      deck = shuffleItems(itemsForSpec(spec));
       currentIndex = 0;
       results = [];
       stars = 0;

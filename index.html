@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-HK" class="cover-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="動詞默詞語" />
+  <title>Avery，一定得！｜動詞默詞語</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Avery，一定得！｜動詞默詞語" />
+  <meta property="og:url" content="https://hongchongip.github.io/avery-dc-cfcfb1d227854f82043a/" />
+  <meta property="og:description" content="Avery 動詞默詞語，一共 43 個：廣東話讀出，寫喺格仔度，做完出 100 分。" />
+  <meta property="og:image" content="https://hongchongip.github.io/avery-dc-cfcfb1d227854f82043a/og-cover-avery.jpg?v=3" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Avery，一定得！｜動詞默詞語" />
+  <meta name="twitter:description" content="Avery 動詞默詞語，一共 43 個：廣東話讀出，寫喺格仔度，做完出 100 分。" />
+  <meta name="twitter:image" content="https://hongchongip.github.io/avery-dc-cfcfb1d227854f82043a/og-cover-avery.jpg?v=3" />
+  <style>
+    @font-face {
+      font-family: "AverySerif";
+      src: url("fonts/avery-serif.woff") format("woff");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: #fdf4f7;
+      --card: #ffffff;
+      --ink: #1b1d21;
+      --muted: #7a6570;
+      --border: #f0d5de;
+      --accent: #c45c84;
+      --accent-soft: #fde8ef;
+      --hero: #8b1a4a;
+      --ok: #1e7e4d;
+      --ok-bg: #eaf7f0;
+      --ok-border: #bfe6cf;
+      --bad: #c93b3b;
+      --bad-bg: #fdf0f0;
+      --bad-border: #f3c4c4;
+      --gold: #e8b05a;
+      --gold-soft: #fff6de;
+      --shadow: 0 12px 32px rgba(139, 26, 74, 0.10);
+      --serif: "AverySerif", "Songti TC", "Songti SC", "Noto Serif CJK TC", "Noto Serif CJK HK", serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Noto Sans CJK TC", "Noto Sans CJK HK", "Microsoft JhengHei", sans-serif;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html.results-page, html.results-page body { background: #fde8ef; }
+    html.cover-page, html.cover-page body { background: #f7c3d2; overflow: hidden; height: 100%; }
+    .hidden { display: none !important; }
+    .wrap {
+      min-height: 100dvh;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      max-width: 480px; margin: 0 auto;
+    }
+    .wrap.results-mode, .wrap.batch-mode { justify-content: flex-start; }
+    header {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      font-size: 14px; color: var(--muted); padding: 4px 2px; gap: 10px;
+    }
+    .title { font-weight: 700; color: var(--hero); letter-spacing: 0.02em; }
+    .progress-meta { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+    .star-hud {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--gold-soft); border: 1.5px solid #f6d27a;
+      color: #8a5a10; font-weight: 800; font-size: 14px;
+      padding: 4px 10px 4px 8px; border-radius: 999px;
+    }
+    .star-hud .star-icon { font-size: 15px; line-height: 1; }
+    .counter { font-size: 13px; font-weight: 700; color: var(--hero); }
+    .progress-track {
+      width: 100%; height: 10px; margin-top: 8px;
+      background: #f3d0db; border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #f6d27a, #e48aa8 55%, #c45c84);
+      border-radius: inherit;
+      transition: width 0.35s ease;
+    }
+    .speed-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .speed-btn {
+      appearance: none; border: 1.5px solid var(--border); background: var(--card);
+      color: var(--muted); font-size: 15px; font-weight: 600; padding: 11px 14px;
+      border-radius: 14px; cursor: pointer; font-family: inherit;
+    }
+    .speed-btn:active { transform: scale(0.98); }
+    .speed-btn.active {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+    }
+    .card {
+      width: 100%; flex: 1; margin: 14px 0 12px;
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 28px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 48px 16px 20px; position: relative; min-height: 280px;
+    }
+    .card.is-right { border-color: var(--ok); background: #fcfffd; }
+    .card.is-wrong { border-color: #f3c4c4; background: #fffafa; }
+    .lesson-tag {
+      position: absolute; top: 16px; left: 16px; max-width: calc(100% - 108px);
+      font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft);
+      padding: 5px 11px; border-radius: 999px; letter-spacing: 0.04em;
+    }
+    .state-dot { position: absolute; top: 22px; right: 16px; font-size: 13px; color: var(--muted); }
+    .listen-banner { width: 100%; text-align: center; margin-bottom: 12px; }
+    .listen-banner .listen-msg { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .listen-banner .listen-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .pad-wrap { width: 100%; }
+    .pad-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 6px; width: 100%; }
+    .ink-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .ink-box {
+      position: relative;
+      width: min(18vw, 76px); height: min(18vw, 76px);
+      min-width: 56px; min-height: 56px;
+      border: 2.5px solid #e3a0b4; border-radius: 10px;
+      background:
+        linear-gradient(to right, transparent calc(50% - 0.5px), #f7d0d8 calc(50% - 0.5px), #f7d0d8 calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(50% - 0.5px), #f7d0d8 calc(50% - 0.5px), #f7d0d8 calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        #fffdf8;
+      touch-action: none; overflow: hidden;
+    }
+    .pad-row.is-short .ink-box {
+      width: min(28vw, 124px); height: min(28vw, 124px);
+      min-width: 88px; min-height: 88px;
+    }
+    .ink-box.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(196, 92, 132, 0.22); }
+    .ink-box.is-right { border-color: var(--ok); }
+    .ink-box.is-wrong { border-color: var(--bad); }
+    .ink-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; border-radius: 8px; }
+    .box-mark {
+      position: absolute; top: -9px; right: -9px; z-index: 3;
+      width: 22px; height: 22px; border-radius: 50%;
+      font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12);
+    }
+    .box-mark.ok { color: var(--ok); }
+    .box-mark.bad { color: var(--bad); }
+    .ink-answer { font-family: var(--serif); font-size: 26px; line-height: 1; color: var(--hero); min-height: 28px; }
+    .item-verdict { margin-top: 10px; text-align: center; font-size: 18px; font-weight: 800; }
+    .item-verdict.ok { color: var(--ok); }
+    .item-verdict.bad { color: var(--bad); }
+    .uncertain-note { margin-top: 4px; text-align: center; font-size: 13px; color: #9a6b00; font-weight: 600; }
+    .pad-tools { width: 100%; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .tool-btn, .action-wide, .judge-btn, .replay-btn, .override-btn, .next-btn, .action-btn, .batch-btn {
+      appearance: none; border: 1.5px solid var(--border); background: var(--card);
+      color: var(--ink); font-weight: 700; border-radius: 14px; cursor: pointer;
+      font-family: inherit; transition: transform 0.1s ease;
+    }
+    .tool-btn { font-size: 13px; padding: 12px 6px; min-height: 44px; }
+    .tool-btn:active, .action-wide:active, .judge-btn:active, .replay-btn:active,
+    .override-btn:active, .next-btn:active, .action-btn:active, .batch-btn:active, .speed-btn:active {
+      transform: scale(0.98);
+    }
+    .tool-btn:disabled, .action-wide:disabled, .judge-btn:disabled, .next-btn:disabled, .action-btn:disabled {
+      opacity: 0.5; cursor: default;
+    }
+    .judge-controls { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .judge-btn { font-size: 20px; padding: 16px 14px; border-radius: 18px; border-width: 2px; }
+    .judge-btn.btn-wrong { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+    .judge-btn.btn-right { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .sub-controls { width: 100%; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .replay-btn, .action-wide, .next-btn { width: 100%; font-size: 16px; padding: 13px 16px; }
+    .action-wide.primary, .next-btn, .action-btn.primary, .batch-btn.primary {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      font-size: 18px; padding: 15px 16px;
+    }
+    .override-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .override-btn { font-size: 14px; padding: 12px 8px; min-height: 44px; }
+    .override-btn.make-right { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .override-btn.make-wrong { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+    .notice { margin-top: 8px; font-size: 12px; color: var(--muted); text-align: center; min-height: 16px; }
+    .batch-view { width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+    .batch-lead { text-align: center; }
+    .batch-lead h2 { margin: 0 0 6px; font-size: 22px; color: var(--hero); }
+    .batch-lead p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .batch-btn { width: 100%; font-size: 18px; padding: 16px 16px; min-height: 56px; }
+    .batch-btn.primary { box-shadow: 0 8px 20px rgba(196, 92, 132, 0.22); }
+    .results-view { width: 100%; display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+    .score-poster {
+      position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 28px; overflow: hidden;
+      background: #f7c3d2; isolation: isolate;
+      box-shadow: 0 16px 40px rgba(139, 26, 74, 0.18), 0 0 0 3px #f6d27a, 0 0 0 8px #fff8ee, 0 0 0 10px rgba(232, 176, 90, 0.55);
+    }
+    .poster-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center right; display: block; pointer-events: none; }
+    .poster-frame { position: absolute; inset: 10px; border: 1.5px solid rgba(255, 248, 238, 0.8); border-radius: 20px; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(232, 176, 90, 0.22); z-index: 1; }
+    .poster-overlay { position: absolute; inset: 0; z-index: 2; padding: 18px 16px 16px; display: flex; flex-direction: column; align-items: flex-start; }
+    .poster-badge { align-self: center; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #8b1a4a; background: rgba(255, 255, 255, 0.86); border: 1.5px solid rgba(246, 210, 122, 0.95); padding: 5px 12px; border-radius: 999px; }
+    .speech-bubble { margin-top: 14px; max-width: min(78%, 280px); background: #fff; color: #8b1a4a; font-size: 17px; font-weight: 800; line-height: 1.35; padding: 12px 16px; border-radius: 20px 20px 20px 8px; border: 2px solid #f3c1d0; box-shadow: 0 8px 20px rgba(139, 26, 74, 0.12); position: relative; }
+    .speech-bubble::after { content: ""; position: absolute; right: -7px; bottom: 16px; width: 14px; height: 14px; background: #fff; border-right: 2px solid #f3c1d0; border-bottom: 2px solid #f3c1d0; transform: rotate(-45deg); border-radius: 0 0 3px 0; }
+    .score-block { margin-top: 8px; padding-left: 2px; }
+    .score-kicker { font-size: clamp(22px, 6.2vw, 28px); font-weight: 800; color: #6b1540; letter-spacing: 0.01em; text-shadow: 0 1px 0 #fff, 0 0 16px rgba(255, 255, 255, 0.95); line-height: 1.2; }
+    .score-hero { display: flex; align-items: baseline; gap: 0.12em; margin-top: 2px; width: max-content; max-width: 100%; }
+    .score-value { font-size: clamp(96px, 32vw, 132px); font-weight: 900; line-height: 0.86; color: #8b1a4a; font-variant-numeric: tabular-nums; letter-spacing: -0.06em; text-shadow: 0 2px 0 #fff, 0 0 18px #fff, 0 10px 24px rgba(139, 26, 74, 0.18); }
+    .score-value.is-triple { font-size: clamp(80px, 26vw, 112px); }
+    .score-denom { font-size: clamp(26px, 7.2vw, 36px); font-weight: 800; color: #8b1a4a; text-shadow: 0 1px 0 #fff, 0 0 12px rgba(255, 255, 255, 0.95); white-space: nowrap; line-height: 1; }
+    @keyframes scorePop { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+    .score-hero.pop { animation: scorePop 0.45s ease-out both; }
+    .rumi-voice-btn {
+      appearance: none; margin-top: auto; display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95); background: rgba(255, 255, 255, 0.9);
+      color: #8b1a4a; font-size: 15px; font-weight: 800; padding: 11px 16px; border-radius: 999px;
+      cursor: pointer; font-family: inherit; box-shadow: 0 8px 20px rgba(139, 26, 74, 0.16);
+    }
+    .rumi-voice-btn.is-speaking { background: #8b1a4a; color: #fff; border-color: #8b1a4a; }
+    .summary-pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .pill { font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
+    .pill.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .pill.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-border); }
+    .pill.star { background: var(--gold-soft); color: #8a5a10; border: 1px solid #f6d27a; }
+    .results-hint { font-size: 13px; color: var(--muted); text-align: center; margin: -4px 0 0; }
+    .results-list { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .result-row { width: 100%; background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .result-row.is-right { border-left: 5px solid var(--ok); }
+    .result-row.is-wrong { border-left: 5px solid var(--bad); background: #fffafa; }
+    .row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .row-num { font-size: 13px; font-weight: 600; color: var(--muted); width: 22px; text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .row-word { font-family: var(--serif); font-size: 22px; line-height: 1.4; letter-spacing: 0.06em; color: var(--ink); overflow-wrap: anywhere; }
+    .row-badge { flex-shrink: 0; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+    .row-badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .row-badge.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-border); }
+    .results-actions { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; padding-bottom: 12px; }
+    .action-btn { width: 100%; font-size: 16px; padding: 15px 16px; border-radius: 16px; }
+    .cover-view {
+      position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end;
+      background: radial-gradient(120% 80% at 70% 38%, #ffe8f0 0%, #f7c3d2 55%, #f0b0c4 100%);
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      cursor: pointer;
+    }
+    .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; pointer-events: none; display: block; }
+    @media (min-aspect-ratio: 1200 / 630) { .cover-art { object-fit: cover; } }
+    .cover-bottom {
+      position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 56px 8px 4px;
+      background: linear-gradient(to top, rgba(240, 176, 196, 0.96) 0%, rgba(240, 176, 196, 0.72) 48%, rgba(240, 176, 196, 0) 100%);
+    }
+    .cover-kicker { font-size: 14px; font-weight: 800; letter-spacing: 0.14em; color: var(--hero); background: rgba(255, 255, 255, 0.86); border: 1.5px solid rgba(246, 210, 122, 0.95); padding: 5px 12px; border-radius: 999px; }
+    .cover-start-btn {
+      appearance: none; border: 1.5px solid rgba(255, 255, 255, 0.95); background: rgba(255, 255, 255, 0.94);
+      color: var(--hero); font-size: 20px; font-weight: 800; padding: 16px 28px; border-radius: 999px;
+      cursor: pointer; font-family: inherit; min-width: min(86vw, 320px);
+      box-shadow: 0 10px 28px rgba(139, 26, 74, 0.22);
+    }
+    .cover-start-btn.is-playing { background: var(--hero); color: #fff; border-color: var(--hero); animation: none; }
+    @keyframes coverPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+    .cover-start-btn.is-waiting { animation: coverPulse 1.6s ease-in-out infinite; }
+    #burstLayer, #confettiLayer { position: fixed; inset: 0; pointer-events: none; z-index: 80; overflow: hidden; }
+    .fx-bit {
+      position: absolute; font-size: 22px; line-height: 1;
+      animation: burstFly 0.9s ease-out forwards;
+      filter: drop-shadow(0 4px 6px rgba(139, 26, 74, 0.18));
+    }
+    @keyframes burstFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+      70% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot)); }
+    }
+    .toast {
+      position: fixed; left: 50%; top: max(24px, env(safe-area-inset-top));
+      transform: translate(-50%, -120%);
+      z-index: 90; background: #fff; color: var(--hero);
+      border: 2px solid #f6d27a; border-radius: 999px;
+      padding: 10px 18px; font-weight: 800; font-size: 16px;
+      box-shadow: 0 10px 24px rgba(139, 26, 74, 0.16);
+      transition: transform 0.35s ease; white-space: nowrap;
+    }
+    .toast.show { transform: translate(-50%, 12px); }
+    .box-overlay {
+      position: fixed; inset: 0; z-index: 95;
+      background: rgba(80, 20, 40, 0.28);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .mystery-box {
+      width: min(86vw, 320px); background: #fff; border-radius: 28px;
+      border: 3px solid #f6d27a; padding: 28px 20px 22px;
+      text-align: center; box-shadow: 0 20px 50px rgba(139, 26, 74, 0.22);
+      animation: boxPop 0.4s ease-out;
+    }
+    @keyframes boxPop {
+      0% { transform: scale(0.7) rotate(-4deg); opacity: 0; }
+      70% { transform: scale(1.06) rotate(1deg); }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .gift { width: 92px; height: 80px; margin: 0 auto 12px; position: relative; }
+    .gift-body {
+      position: absolute; left: 8px; right: 8px; bottom: 0; height: 52px;
+      background: linear-gradient(180deg, #ff8fb3, #e85a8a);
+      border-radius: 8px 8px 12px 12px;
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.25);
+    }
+    .gift-lid {
+      position: absolute; left: 0; right: 0; top: 10px; height: 22px;
+      background: linear-gradient(180deg, #ffd27a, #f0b44a);
+      border-radius: 8px; transform-origin: left center;
+      animation: lidOpen 0.6s 0.15s ease-out forwards;
+    }
+    .gift-bow {
+      position: absolute; left: 50%; top: 0; width: 28px; height: 28px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle at 30% 40%, #fff 0 18%, #ffd27a 19% 100%);
+      border-radius: 50%;
+      animation: lidOpen 0.6s 0.15s ease-out forwards;
+      transform-origin: 0 40px;
+    }
+    @keyframes lidOpen {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(-18px) rotate(-18deg); }
+    }
+    .mystery-box h3 { margin: 0 0 4px; color: var(--hero); font-size: 22px; }
+    .mystery-box p { margin: 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+    #confettiLayer canvas { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <section id="coverView" class="cover-view" aria-label="開場封面">
+    <img class="cover-art" src="og-cover-avery.jpg?v=3" alt="Rumi 為 Avery 打氣" />
+    <div class="cover-bottom">
+      <div class="cover-kicker">動詞默詞語</div>
+      <button id="coverStartBtn" class="cover-start-btn is-waiting" type="button">點一下開始</button>
+    </div>
+    <audio id="introAudio" src="rumi-intro.mp3" preload="auto" playsinline></audio>
+  </section>
+
+  <main id="wrap" class="wrap hidden">
+    <header>
+      <span class="title">動詞默詞語</span>
+      <div class="progress-meta">
+        <span id="starHud" class="star-hud" aria-label="星星"><span class="star-icon">★</span><span id="starCount">0</span></span>
+        <span id="counter" class="counter"></span>
+      </div>
+    </header>
+    <div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
+
+    <section id="batchView" class="batch-view" aria-label="揀練習範圍">
+      <div class="batch-lead">
+        <h2>今次默邊一組？</h2>
+        <p>一次默十個左右會更容易完成。詞語跟練習紙次序。</p>
+      </div>
+      <button class="batch-btn" type="button" data-batch="0-10">第 1–10 個</button>
+      <button class="batch-btn" type="button" data-batch="10-20">第 11–20 個</button>
+      <button class="batch-btn" type="button" data-batch="20-30">第 21–30 個</button>
+      <button class="batch-btn" type="button" data-batch="30-43">第 31–43 個</button>
+      <button class="batch-btn primary" type="button" data-batch="0-43">全部 43 個</button>
+    </section>
+
+    <div id="quizView" class="hidden" style="width:100%; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+      <div class="speed-row" role="group" aria-label="發音速度">
+        <button id="speedNormalBtn" class="speed-btn active" type="button" aria-pressed="true">正常速</button>
+        <button id="speedSlowBtn" class="speed-btn" type="button" aria-pressed="false">慢速</button>
+      </div>
+
+      <section id="card" class="card" aria-label="默書題目">
+        <span id="lesson" class="lesson-tag">動詞</span>
+        <span id="status" class="state-dot">聽寫</span>
+        <div class="listen-banner">
+          <div id="listenMsg" class="listen-msg">聽完之後，喺格仔度寫出嚟</div>
+          <div id="listenSub" class="listen-sub">寫完就交卷</div>
+        </div>
+        <div id="padWrap" class="pad-wrap"></div>
+        <div id="itemVerdict" class="item-verdict hidden"></div>
+        <div id="uncertainNote" class="uncertain-note hidden">電腦唔太肯定，家長可以改判斷</div>
+      </section>
+
+      <div>
+        <div id="padTools" class="pad-tools">
+          <button id="clearBoxBtn" class="tool-btn" type="button">清呢一格</button>
+          <button id="clearAllBtn" class="tool-btn" type="button">清除全部</button>
+          <button id="undoBtn" class="tool-btn" type="button">復原上一筆</button>
+        </div>
+        <div class="sub-controls">
+          <button id="submitBtn" class="action-wide primary" type="button">交卷</button>
+          <button id="replayBtn" class="replay-btn" type="button">再聽一次</button>
+        </div>
+        <div id="judgeControls" class="judge-controls hidden" style="margin-top:10px;">
+          <button id="wrongBtn" class="judge-btn btn-wrong" type="button">✕ 唔啱</button>
+          <button id="rightBtn" class="judge-btn btn-right" type="button">✓ 啱</button>
+        </div>
+        <div id="overrideRow" class="override-row hidden">
+          <button id="overrideRightBtn" class="override-btn make-right" type="button">其實寫對咗</button>
+          <button id="overrideWrongBtn" class="override-btn make-wrong" type="button">其實寫錯咗</button>
+        </div>
+        <div class="sub-controls">
+          <button id="retryWriteBtn" class="replay-btn hidden" type="button">再寫一次</button>
+          <button id="nextBtn" class="next-btn hidden" type="button">下一題</button>
+        </div>
+        <p id="notice" class="notice"></p>
+      </div>
+    </div>
+
+    <section id="resultsView" class="results-view hidden" aria-label="測驗結果">
+      <article class="score-poster" aria-labelledby="scoreKicker scoreValue">
+        <img class="poster-art" src="rumi-score-poster.jpg" alt="Rumi 同小白兔一齊為 Avery 打氣" />
+        <div class="poster-frame" aria-hidden="true"></div>
+        <div class="poster-overlay">
+          <div class="poster-badge">✦ Avery 成績證書 ✦</div>
+          <div id="cheerBubble" class="speech-bubble"></div>
+          <div class="score-block">
+            <div id="scoreKicker" class="score-kicker">Avery 攞咗</div>
+            <div class="score-hero">
+              <span id="scoreValue" class="score-value">0</span>
+              <span class="score-denom">/ 100 分</span>
+            </div>
+          </div>
+          <button id="cheerVoiceBtn" class="rumi-voice-btn" type="button">
+            <span class="voice-label">聽 Rumi 恭賀</span>
+          </button>
+        </div>
+      </article>
+      <div class="summary-pills">
+        <span id="summaryRightPill" class="pill ok">✓ 啱 0 題</span>
+        <span id="summaryWrongPill" class="pill bad">✕ 唔啱 0 題</span>
+        <span id="summaryStarPill" class="pill star">★ 0</span>
+      </div>
+      <p class="results-hint">撳其中一題可以重聽廣東話讀音</p>
+      <div id="resultsList" class="results-list"></div>
+      <div class="results-actions">
+        <button id="restartBtn" class="action-btn primary" type="button">再測一次</button>
+        <button id="pickBatchBtn" class="action-btn" type="button">揀第二組</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="burstLayer" aria-hidden="true"></div>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <div id="boxOverlay" class="box-overlay hidden" role="dialog" aria-label="獎勵">
+    <div class="mystery-box">
+      <div class="gift" aria-hidden="true">
+        <div class="gift-body"></div>
+        <div class="gift-lid"></div>
+        <div class="gift-bow"></div>
+      </div>
+      <h3 id="boxTitle">攞到 10 粒星！</h3>
+      <p>繼續加油，Avery！</p>
+    </div>
+  </div>
+  <div id="confettiLayer" class="hidden" aria-hidden="true"><canvas id="confettiCanvas"></canvas></div>
+
+  <audio id="sfxCorrect" src="sfx/correct.mp3" preload="auto" playsinline></audio>
+  <audio id="sfxWrong" src="sfx/wrong.mp3" preload="auto" playsinline></audio>
+  <audio id="sfxCoin" src="sfx/coin.mp3" preload="auto" playsinline></audio>
+  <audio id="sfxStreak" src="sfx/streak.mp3" preload="auto" playsinline></audio>
+  <audio id="sfxBox" src="sfx/box.mp3" preload="auto" playsinline></audio>
+  <audio id="sfxComplete" src="sfx/complete.mp3" preload="auto" playsinline></audio>
+  <audio id="sfxTap" src="sfx/tap.mp3" preload="auto" playsinline></audio>
+
+  <script src="recognize.js?v=1"></script>
+  <script>
+    const INTRO_LINE = "Avery，加油呀，你一定做到㗎";
+    const INTRO_EXIT_MS = 300;
+    const WORDS = ["上班","睡覺","燒飯","做菜","買菜","洗臉","刷牙","洗澡","澆花","釣魚","下棋","逛街","跳繩","搖頭","扶起","抱起","拾起","跌倒","打掃","收拾","賞月","慶祝","購物","做家務","抹桌椅","吃月餅","玩花燈","換衣服","穿新衣","吃冰淇淋","喝牛奶","聽音樂","曬太陽","放風箏","踏自行車","騎木馬","溜滑梯","盪鞦韆","游來游去","跳來跳去","跑來跑去","爬來爬去","飛來飛去"];
+    const ALL_ITEMS = WORDS.map(function (text, i) {
+      return { id: i + 1, text: text, speak: text };
+    });
+
+    const coverViewEl = document.getElementById("coverView");
+    const coverStartBtn = document.getElementById("coverStartBtn");
+    const introAudio = document.getElementById("introAudio");
+    const wrapEl = document.getElementById("wrap");
+    const batchViewEl = document.getElementById("batchView");
+    const quizViewEl = document.getElementById("quizView");
+    const resultsViewEl = document.getElementById("resultsView");
+    const cardEl = document.getElementById("card");
+    const lessonEl = document.getElementById("lesson");
+    const statusEl = document.getElementById("status");
+    const listenMsgEl = document.getElementById("listenMsg");
+    const padWrapEl = document.getElementById("padWrap");
+    const itemVerdictEl = document.getElementById("itemVerdict");
+    const uncertainNoteEl = document.getElementById("uncertainNote");
+    const starCountEl = document.getElementById("starCount");
+    const counterEl = document.getElementById("counter");
+    const progressFillEl = document.getElementById("progressFill");
+    const padToolsEl = document.getElementById("padTools");
+    const clearBoxBtn = document.getElementById("clearBoxBtn");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+    const undoBtn = document.getElementById("undoBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const judgeControlsEl = document.getElementById("judgeControls");
+    const rightBtn = document.getElementById("rightBtn");
+    const wrongBtn = document.getElementById("wrongBtn");
+    const overrideRowEl = document.getElementById("overrideRow");
+    const overrideRightBtn = document.getElementById("overrideRightBtn");
+    const overrideWrongBtn = document.getElementById("overrideWrongBtn");
+    const retryWriteBtn = document.getElementById("retryWriteBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const noticeEl = document.getElementById("notice");
+    const speedNormalBtn = document.getElementById("speedNormalBtn");
+    const speedSlowBtn = document.getElementById("speedSlowBtn");
+    const scoreValueEl = document.getElementById("scoreValue");
+    const cheerBubbleEl = document.getElementById("cheerBubble");
+    const cheerVoiceBtn = document.getElementById("cheerVoiceBtn");
+    const resultsListEl = document.getElementById("resultsList");
+    const restartBtn = document.getElementById("restartBtn");
+    const pickBatchBtn = document.getElementById("pickBatchBtn");
+    const summaryRightPillEl = document.getElementById("summaryRightPill");
+    const summaryWrongPillEl = document.getElementById("summaryWrongPill");
+    const summaryStarPillEl = document.getElementById("summaryStarPill");
+    const burstLayer = document.getElementById("burstLayer");
+    const toastEl = document.getElementById("toast");
+    const boxOverlay = document.getElementById("boxOverlay");
+    const boxTitle = document.getElementById("boxTitle");
+    const confettiLayer = document.getElementById("confettiLayer");
+    const confettiCanvas = document.getElementById("confettiCanvas");
+
+    let deck = [];
+    let currentIndex = 0;
+    let results = [];
+    let speechRate = 0.90;
+    let phase = "writing";
+    let lastCheer = null;
+    let cachedVoice = null;
+    let recognizerOk = false;
+    let inkPad = null;
+    let stars = 0;
+    let streak = 0;
+    let lastBatchSpec = "0-43";
+    let audioUnlocked = false;
+    let toastTimer = 0;
+    let confettiTimer = 0;
+    let confettiParts = [];
+
+    function setSpeed(mode) {
+      speechRate = mode === "slow" ? 0.40 : 0.90;
+      const isSlow = mode === "slow";
+      speedNormalBtn.classList.toggle("active", !isSlow);
+      speedNormalBtn.setAttribute("aria-pressed", String(!isSlow));
+      speedSlowBtn.classList.toggle("active", isSlow);
+      speedSlowBtn.setAttribute("aria-pressed", String(isSlow));
+    }
+
+    function voiceBlob(v) {
+      return ((v.lang || "") + " " + (v.name || "")).toLowerCase();
+    }
+    function pickCantoneseVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      let best = null, bestScore = 0;
+      voices.forEach(function (v) {
+        const blob = voiceBlob(v);
+        let s = 0;
+        if (/^zh[-_]hk$/i.test(v.lang)) s += 100;
+        else if (/zh[-_]hk/i.test(v.lang || "")) s += 80;
+        if (/hong kong|hongkong|yue|cantonese|粵|粤/.test(blob)) s += 60;
+        if (/(^|[-_\s])hk([-_\s]|$)/.test(blob)) s += 40;
+        if (s > bestScore) { bestScore = s; best = v; }
+      });
+      if (best) return best;
+      const tw = voices.find(function (v) { return /zh[-_]tw/i.test(v.lang || ""); });
+      if (tw) return tw;
+      return voices.find(function (v) { return /^zh/i.test(v.lang || ""); }) || null;
+    }
+    function refreshVoices() { cachedVoice = pickCantoneseVoice(); }
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function speakCantonese(text, opts) {
+      if (!("speechSynthesis" in window)) {
+        if (noticeEl) noticeEl.textContent = "呢部電話暫時讀唔到廣東話，可以由家長讀出嚟。";
+        return false;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voice = cachedVoice || pickCantoneseVoice();
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang || "zh-HK";
+      } else {
+        utter.lang = "zh-HK";
+      }
+      utter.rate = (opts && opts.rate != null) ? opts.rate : speechRate;
+      utter.pitch = (opts && opts.pitch) || 1;
+      if (opts && opts.onend) {
+        utter.onend = opts.onend;
+        utter.onerror = opts.onend;
+      }
+      window.speechSynthesis.speak(utter);
+      return true;
+    }
+
+    function cheerLines(score) {
+      if (score >= 90) {
+        return { tier: 3, bubble: "嘩！你真係好叻呀，Avery！", speak: "嘩！你真係好叻呀，Avery！", pitch: 1.32, rate: 1.08 };
+      }
+      if (score >= 50) {
+        return { tier: 2, bubble: "Avery，你已經做得好好，你下次可以再好啲㗎！", speak: "Avery，你已經做得好好，你下次可以再好啲㗎！", pitch: 1.24, rate: 1.04 };
+      }
+      return { tier: 1, bubble: "Avery，下次再加油，你一定得的！", speak: "Avery，下次再加油，你一定得的！", pitch: 1.20, rate: 1.02 };
+    }
+    function setCheerSpeaking(isSpeaking) {
+      cheerVoiceBtn.classList.toggle("is-speaking", isSpeaking);
+      const label = cheerVoiceBtn.querySelector(".voice-label");
+      if (label) label.textContent = isSpeaking ? "Rumi 恭賀緊…" : "聽 Rumi 恭賀";
+    }
+    function speakCheer(cheer) {
+      if (!cheer) return;
+      setCheerSpeaking(true);
+      const ok = speakCantonese(cheer.speak, {
+        rate: cheer.rate || 1.0,
+        pitch: cheer.pitch || 1.2,
+        onend: function () { setCheerSpeaking(false); }
+      });
+      if (!ok) setCheerSpeaking(false);
+    }
+
+    function unlockAudio() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      ["sfxCorrect","sfxWrong","sfxCoin","sfxStreak","sfxBox","sfxComplete","sfxTap"].forEach(function (id) {
+        const a = document.getElementById(id);
+        if (!a) return;
+        a.muted = true;
+        const p = a.play();
+        if (p && p.then) {
+          p.then(function () { a.pause(); a.currentTime = 0; a.muted = false; }).catch(function () { a.muted = false; });
+        } else {
+          a.muted = false;
+        }
+      });
+    }
+    function playSfx(id) {
+      const a = document.getElementById(id);
+      if (!a) return;
+      try { a.muted = false; a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (err) {}
+    }
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1600);
+    }
+    function burstAtCard(kinds) {
+      const rect = cardEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height * 0.42;
+      const bits = kinds || ["★","✦","●","★"];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement("span");
+        el.className = "fx-bit";
+        el.textContent = bits[i % bits.length];
+        const ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
+        const dist = 70 + Math.random() * 90;
+        el.style.left = cx + "px";
+        el.style.top = cy + "px";
+        el.style.color = ["#e8b05a","#c45c84","#ff8fb3","#7ecf9a","#7eb6ff"][i % 5];
+        el.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        el.style.setProperty("--dy", Math.sin(ang) * dist - 20 + "px");
+        el.style.setProperty("--rot", (Math.random() * 80 - 40) + "deg");
+        burstLayer.appendChild(el);
+        setTimeout(function () { el.remove(); }, 950);
+      }
+    }
+    function showMysteryBox(n) {
+      boxTitle.textContent = "攞到 " + n + " 粒星！";
+      boxOverlay.classList.remove("hidden");
+      playSfx("sfxBox");
+      burstAtCard(["★","✦","★"]);
+      setTimeout(function () { boxOverlay.classList.add("hidden"); }, 2000);
+    }
+    boxOverlay.addEventListener("click", function () { boxOverlay.classList.add("hidden"); });
+
+    function startConfetti() {
+      confettiLayer.classList.remove("hidden");
+      const ctx = confettiCanvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      const W = window.innerWidth, H = window.innerHeight;
+      confettiCanvas.width = Math.floor(W * dpr);
+      confettiCanvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const colors = ["#e8b05a","#c45c84","#ff8fb3","#7ecf9a","#7eb6ff","#fff4d6"];
+      confettiParts = [];
+      for (let i = 0; i < 90; i++) {
+        confettiParts.push({
+          x: Math.random() * W,
+          y: -20 - Math.random() * H * 0.4,
+          w: 6 + Math.random() * 7,
+          h: 8 + Math.random() * 8,
+          vx: -1.2 + Math.random() * 2.4,
+          vy: 2.2 + Math.random() * 2.8,
+          rot: Math.random() * 6,
+          vr: -0.2 + Math.random() * 0.4,
+          color: colors[i % colors.length],
+          r: Math.random() < 0.35
+        });
+      }
+      const t0 = performance.now();
+      function tick(now) {
+        const elapsed = now - t0;
+        ctx.clearRect(0, 0, W, H);
+        confettiParts.forEach(function (p) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.r) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          ctx.restore();
+        });
+        if (elapsed < 2800) confettiTimer = requestAnimationFrame(tick);
+        else {
+          ctx.clearRect(0, 0, W, H);
+          confettiLayer.classList.add("hidden");
+        }
+      }
+      cancelAnimationFrame(confettiTimer);
+      confettiTimer = requestAnimationFrame(tick);
+    }
+
+    function updateHud() {
+      starCountEl.textContent = String(stars);
+      const total = deck.length || 43;
+      const current = deck.length ? Math.min(currentIndex + 1, total) : 0;
+      counterEl.textContent = current ? (current + " / " + total) : "";
+      const done = results.length;
+      progressFillEl.style.width = total ? Math.round((done / total) * 100) + "%" : "0%";
+    }
+
+    function applyReward(correct, isOverride, prevCorrect) {
+      if (isOverride) {
+        if (prevCorrect && !correct) {
+          stars = Math.max(0, stars - 1);
+          streak = 0;
+          updateHud();
+        } else if (!prevCorrect && correct) {
+          stars += 1;
+          streak += 1;
+          updateHud();
+          playSfx("sfxCoin");
+          burstAtCard(["★","●"]);
+          if (stars > 0 && stars % 10 === 0) showMysteryBox(stars);
+        }
+        return;
+      }
+      if (correct) {
+        stars += 1;
+        streak += 1;
+        updateHud();
+        playSfx("sfxCorrect");
+        setTimeout(function () { playSfx("sfxCoin"); }, 90);
+        burstAtCard(["★","✦","●"]);
+        if (streak === 3 || streak === 5 || streak === 8) {
+          showToast("連對 " + streak + " 題！");
+          playSfx("sfxStreak");
+        }
+        if (stars > 0 && stars % 10 === 0) {
+          setTimeout(function () { showMysteryBox(stars); }, (streak === 3 || streak === 5 || streak === 8) ? 700 : 200);
+        }
+      } else {
+        streak = 0;
+        updateHud();
+        playSfx("sfxWrong");
+      }
+    }
+
+    function speakCurrent() {
+      const item = deck[currentIndex];
+      if (!item) return;
+      speakCantonese(item.speak);
+    }
+    function createInkBox(canvas) {
+      const state = { strokes: [], current: null, drawing: false };
+      const ctx = canvas.getContext("2d");
+      function dpr() { return window.devicePixelRatio || 1; }
+      function cssSize() {
+        const rect = canvas.getBoundingClientRect();
+        return { w: Math.max(1, rect.width), h: Math.max(1, rect.height), rect: rect };
+      }
+      function resize() {
+        const sz = cssSize();
+        const px = dpr();
+        if (canvas.width !== Math.round(sz.w * px) || canvas.height !== Math.round(sz.h * px)) {
+          canvas.width = Math.round(sz.w * px);
+          canvas.height = Math.round(sz.h * px);
+        }
+        ctx.setTransform(px, 0, 0, px, 0, 0);
+        redraw();
+      }
+      function pos(e) {
+        const sz = cssSize();
+        return { x: e.clientX - sz.rect.left, y: e.clientY - sz.rect.top, p: e.pressure || 0 };
+      }
+      function strokeWidth(pt) {
+        if (pt && pt.p > 0) return 3.2 + pt.p * 3.2;
+        return 5.4;
+      }
+      function drawStroke(points) {
+        if (!points.length) return;
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#141414";
+        ctx.fillStyle = "#141414";
+        if (points.length === 1) {
+          ctx.beginPath();
+          ctx.arc(points[0].x, points[0].y, strokeWidth(points[0]) / 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          return;
+        }
+        ctx.beginPath();
+        ctx.lineWidth = strokeWidth(points[0]);
+        ctx.moveTo(points[0].x, points[0].y);
+        for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
+        ctx.stroke();
+        ctx.restore();
+      }
+      function redraw() {
+        const sz = cssSize();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.setTransform(dpr(), 0, 0, dpr(), 0, 0);
+        ctx.clearRect(0, 0, sz.w, sz.h);
+        state.strokes.forEach(drawStroke);
+        if (state.current) drawStroke(state.current);
+      }
+      function onDown(e) {
+        if (phase !== "writing") return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        state.drawing = true;
+        state.current = [pos(e)];
+        inkPad.setSelected(state);
+        redraw();
+      }
+      function onMove(e) {
+        if (!state.drawing) return;
+        e.preventDefault();
+        const p = pos(e);
+        const last = state.current[state.current.length - 1];
+        if (last && Math.hypot(p.x - last.x, p.y - last.y) < 0.6) return;
+        state.current.push(p);
+        redraw();
+      }
+      function onUp(e) {
+        if (!state.drawing) return;
+        e.preventDefault();
+        state.drawing = false;
+        if (state.current && state.current.length) {
+          state.strokes.push(state.current);
+          inkPad.history.push({ box: state, stroke: state.current });
+        }
+        state.current = null;
+        redraw();
+      }
+      canvas.addEventListener("pointerdown", onDown);
+      canvas.addEventListener("pointermove", onMove);
+      canvas.addEventListener("pointerup", onUp);
+      canvas.addEventListener("pointercancel", onUp);
+      canvas.addEventListener("touchstart", function (e) { if (phase === "writing") e.preventDefault(); }, { passive: false });
+      canvas.addEventListener("touchmove", function (e) { if (phase === "writing") e.preventDefault(); }, { passive: false });
+      const ro = new ResizeObserver(function () { resize(); });
+      ro.observe(canvas);
+      state.resize = resize;
+      state.redraw = redraw;
+      state.clear = function () {
+        state.strokes = [];
+        state.current = null;
+        state.drawing = false;
+        redraw();
+      };
+      state.undoStroke = function (stroke) {
+        state.strokes = state.strokes.filter(function (s) { return s !== stroke; });
+        redraw();
+      };
+      state.hasInk = function () { return state.strokes.length > 0; };
+      state.getImageData = function () {
+        resize();
+        return ctx.getImageData(0, 0, canvas.width, canvas.height);
+      };
+      state.canvas = canvas;
+      requestAnimationFrame(resize);
+      return state;
+    }
+
+    function buildPad(item) {
+      padWrapEl.innerHTML = "";
+      const chars = Array.from(item.text);
+      const row = document.createElement("div");
+      row.className = "pad-row" + (chars.length <= 2 ? " is-short" : "");
+      const boxes = [];
+      chars.forEach(function (ch) {
+        const cell = document.createElement("div");
+        cell.className = "ink-cell";
+        const box = document.createElement("div");
+        box.className = "ink-box";
+        const canvas = document.createElement("canvas");
+        canvas.setAttribute("aria-label", "默書格");
+        box.appendChild(canvas);
+        const mark = document.createElement("div");
+        mark.className = "box-mark hidden";
+        box.appendChild(mark);
+        const answer = document.createElement("div");
+        answer.className = "ink-answer hidden";
+        cell.appendChild(box);
+        cell.appendChild(answer);
+        row.appendChild(cell);
+        const ink = createInkBox(canvas);
+        ink.expected = ch;
+        ink.boxEl = box;
+        ink.markEl = mark;
+        ink.answerEl = answer;
+        box.addEventListener("pointerdown", function () { if (inkPad) inkPad.setSelected(ink); });
+        boxes.push(ink);
+      });
+      padWrapEl.appendChild(row);
+      inkPad = {
+        boxes: boxes,
+        history: [],
+        selected: boxes[0] || null,
+        setSelected: function (box) {
+          this.selected = box;
+          this.boxes.forEach(function (b) { b.boxEl.classList.toggle("selected", b === box); });
+        },
+        clearSelected: function () {
+          if (!this.selected) return;
+          const sel = this.selected;
+          this.history = this.history.filter(function (h) { return h.box !== sel; });
+          sel.clear();
+        },
+        clearAll: function () {
+          this.boxes.forEach(function (b) { b.clear(); });
+          this.history = [];
+        },
+        undo: function () {
+          const last = this.history.pop();
+          if (!last) return;
+          last.box.undoStroke(last.stroke);
+          this.setSelected(last.box);
+        },
+        freeze: function () {
+          this.boxes.forEach(function (b) { b.canvas.style.pointerEvents = "none"; });
+        },
+        unfreeze: function () {
+          this.boxes.forEach(function (b) { b.canvas.style.pointerEvents = "auto"; });
+        }
+      };
+      if (inkPad.selected) inkPad.setSelected(inkPad.selected);
+    }
+
+    function setPhase(next) {
+      phase = next;
+      const writing = next === "writing";
+      const judged = next === "judged";
+      padToolsEl.classList.toggle("hidden", !writing);
+      submitBtn.classList.toggle("hidden", !writing || !recognizerOk);
+      judgeControlsEl.classList.toggle("hidden", !writing || recognizerOk);
+      overrideRowEl.classList.toggle("hidden", !judged || !recognizerOk);
+      retryWriteBtn.classList.toggle("hidden", !judged);
+      nextBtn.classList.toggle("hidden", !judged);
+      clearBoxBtn.disabled = !writing;
+      clearAllBtn.disabled = !writing;
+      undoBtn.disabled = !writing;
+      submitBtn.disabled = !writing;
+      const last = currentIndex >= deck.length - 1;
+      nextBtn.textContent = last ? "睇成績" : "下一題";
+    }
+
+    function renderCard(speakNow) {
+      const item = deck[currentIndex];
+      if (!item) return;
+      cardEl.classList.remove("is-right", "is-wrong");
+      lessonEl.textContent = "動詞";
+      statusEl.textContent = "聽寫";
+      itemVerdictEl.classList.add("hidden");
+      uncertainNoteEl.classList.add("hidden");
+      listenMsgEl.textContent = "聽完之後，喺格仔度寫出嚟";
+      noticeEl.textContent = recognizerOk ? "" : "未能載入手寫辨認，改由家長撳 ✓ 或 ✕。你仍然可以喺格仔度練習寫字。";
+      buildPad(item);
+      setPhase("writing");
+      updateHud();
+      if (speakNow !== false) speakCurrent();
+    }
+
+    function showItemJudgement(correct, detail) {
+      cardEl.classList.toggle("is-right", correct);
+      cardEl.classList.toggle("is-wrong", !correct);
+      statusEl.textContent = correct ? "✓ 啱" : "✕ 唔啱";
+      itemVerdictEl.classList.remove("hidden");
+      itemVerdictEl.className = "item-verdict " + (correct ? "ok" : "bad");
+      itemVerdictEl.textContent = correct ? "呢題 ✓ 啱" : "呢題 ✕ 唔啱";
+      let uncertain = false;
+      if (inkPad) {
+        inkPad.freeze();
+        inkPad.boxes.forEach(function (box, i) {
+          const r = detail && detail[i];
+          box.answerEl.textContent = box.expected;
+          box.answerEl.classList.remove("hidden");
+          box.markEl.classList.remove("hidden");
+          const ok = r ? r.ok : correct;
+          box.markEl.textContent = ok ? "✓" : "✕";
+          box.markEl.className = "box-mark " + (ok ? "ok" : "bad");
+          box.boxEl.classList.toggle("is-right", ok);
+          box.boxEl.classList.toggle("is-wrong", !ok);
+          if (r && r.uncertain) uncertain = true;
+        });
+      }
+      uncertainNoteEl.classList.toggle("hidden", !uncertain);
+      setPhase("judged");
+    }
+
+    function submitAuto() {
+      if (phase !== "writing" || !recognizerOk || !inkPad) return;
+      const item = deck[currentIndex];
+      if (!item) return;
+      const Rec = window.AveryRecognizer;
+      if (!Rec || !Rec.isReady()) {
+        recognizerOk = false;
+        noticeEl.textContent = "未能載入手寫辨認，改由家長撳 ✓ 或 ✕。";
+        setPhase("writing");
+        return;
+      }
+      const detail = inkPad.boxes.map(function (box) {
+        try {
+          return Rec.judgeImageData(box.getImageData(), box.expected);
+        } catch (err) {
+          return { ok: false, empty: true, recognized: "", expected: box.expected, confidence: 0, expectedProb: 0, uncertain: true };
+        }
+      });
+      const correct = detail.every(function (r) { return r.ok; });
+      results.push({ item: item, correct: correct, auto: true, detail: detail, rewarded: correct });
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      applyReward(correct, false, null);
+      showItemJudgement(correct, detail);
+    }
+
+    function submitParent(isCorrect) {
+      if (phase !== "writing") return;
+      const item = deck[currentIndex];
+      if (!item) return;
+      results.push({ item: item, correct: isCorrect, auto: false, rewarded: isCorrect });
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const detail = inkPad ? inkPad.boxes.map(function (box) { return { ok: isCorrect, expected: box.expected }; }) : null;
+      applyReward(isCorrect, false, null);
+      showItemJudgement(isCorrect, detail);
+    }
+
+    function overrideAnswer(isCorrect) {
+      if (phase !== "judged") return;
+      const entry = results[results.length - 1];
+      if (!entry || entry.item !== deck[currentIndex]) return;
+      const prev = entry.correct;
+      if (prev === isCorrect) return;
+      entry.correct = isCorrect;
+      entry.overridden = true;
+      if (entry.detail) entry.detail.forEach(function (d) { d.ok = isCorrect; d.uncertain = false; });
+      applyReward(isCorrect, true, prev);
+      entry.rewarded = isCorrect;
+      showItemJudgement(isCorrect, entry.detail);
+      uncertainNoteEl.classList.add("hidden");
+    }
+
+    function retryWrite() {
+      if (phase !== "judged") return;
+      const entry = results[results.length - 1];
+      if (entry && entry.item === deck[currentIndex]) {
+        if (entry.rewarded) {
+          stars = Math.max(0, stars - 1);
+          if (entry.correct) streak = Math.max(0, streak - 1);
+          entry.rewarded = false;
+        }
+        results.pop();
+      }
+      renderCard(true);
+    }
+
+    function goNext() {
+      if (phase !== "judged") return;
+      if (currentIndex >= deck.length - 1) {
+        showResults();
+        return;
+      }
+      currentIndex += 1;
+      renderCard(true);
+    }
+    function showBatchView() {
+      quizViewEl.classList.add("hidden");
+      resultsViewEl.classList.add("hidden");
+      batchViewEl.classList.remove("hidden");
+      wrapEl.classList.add("batch-mode");
+      wrapEl.classList.remove("results-mode");
+      document.documentElement.classList.remove("results-page");
+      counterEl.textContent = "";
+      progressFillEl.style.width = "0%";
+    }
+
+    function itemsForSpec(spec) {
+      const parts = String(spec).split("-");
+      const start = parseInt(parts[0], 10);
+      const end = parseInt(parts[1], 10);
+      return ALL_ITEMS.slice(start, end);
+    }
+
+    function startRound(spec, speakNow) {
+      lastBatchSpec = spec;
+      deck = itemsForSpec(spec);
+      currentIndex = 0;
+      results = [];
+      stars = 0;
+      streak = 0;
+      batchViewEl.classList.add("hidden");
+      resultsViewEl.classList.add("hidden");
+      quizViewEl.classList.remove("hidden");
+      wrapEl.classList.remove("batch-mode", "results-mode");
+      document.documentElement.classList.remove("results-page");
+      confettiLayer.classList.add("hidden");
+      renderCard(speakNow !== false);
+    }
+
+    function showResults() {
+      quizViewEl.classList.add("hidden");
+      batchViewEl.classList.add("hidden");
+      resultsViewEl.classList.remove("hidden");
+      wrapEl.classList.add("results-mode");
+      document.documentElement.classList.add("results-page");
+      const rightCount = results.filter(function (r) { return r.correct; }).length;
+      const wrongCount = results.length - rightCount;
+      const score = results.length ? Math.round((rightCount / results.length) * 100) : 0;
+      const cheer = cheerLines(score);
+      lastCheer = cheer;
+      cheerBubbleEl.textContent = cheer.bubble;
+      scoreValueEl.textContent = String(score);
+      scoreValueEl.classList.toggle("is-triple", score === 100);
+      scoreValueEl.parentElement.classList.remove("pop");
+      void scoreValueEl.parentElement.offsetWidth;
+      scoreValueEl.parentElement.classList.add("pop");
+      summaryRightPillEl.textContent = "✓ 啱 " + rightCount + " 題";
+      summaryWrongPillEl.textContent = "✕ 唔啱 " + wrongCount + " 題";
+      summaryStarPillEl.textContent = "★ " + stars;
+      resultsListEl.innerHTML = "";
+      results.forEach(function (entry, i) {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "result-row " + (entry.correct ? "is-right" : "is-wrong");
+        row.innerHTML = '<span class="row-left"><span class="row-num">' + (i + 1) + '</span><span class="row-word">' + entry.item.text + '</span></span><span class="row-badge ' + (entry.correct ? "ok" : "bad") + '">' + (entry.correct ? "✓ 啱" : "✕ 唔啱") + "</span>";
+        row.addEventListener("click", function () { speakCantonese(entry.item.speak); });
+        resultsListEl.appendChild(row);
+      });
+      updateHud();
+      progressFillEl.style.width = "100%";
+      playSfx("sfxComplete");
+      startConfetti();
+      setTimeout(function () { speakCheer(cheer); }, 280);
+    }
+
+    speedNormalBtn.addEventListener("click", function () { setSpeed("normal"); });
+    speedSlowBtn.addEventListener("click", function () { setSpeed("slow"); });
+    replayBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (phase === "writing" || phase === "judged") speakCurrent();
+    });
+    clearBoxBtn.addEventListener("click", function () { if (phase === "writing" && inkPad) inkPad.clearSelected(); });
+    clearAllBtn.addEventListener("click", function () { if (phase === "writing" && inkPad) inkPad.clearAll(); });
+    undoBtn.addEventListener("click", function () { if (phase === "writing" && inkPad) inkPad.undo(); });
+    submitBtn.addEventListener("click", function () { playSfx("sfxTap"); submitAuto(); });
+    rightBtn.addEventListener("click", function () { submitParent(true); });
+    wrongBtn.addEventListener("click", function () { submitParent(false); });
+    overrideRightBtn.addEventListener("click", function () { overrideAnswer(true); });
+    overrideWrongBtn.addEventListener("click", function () { overrideAnswer(false); });
+    retryWriteBtn.addEventListener("click", retryWrite);
+    nextBtn.addEventListener("click", goNext);
+    cheerVoiceBtn.addEventListener("click", function (e) { e.stopPropagation(); speakCheer(lastCheer); });
+    restartBtn.addEventListener("click", function () {
+      unlockAudio();
+      startRound(lastBatchSpec, true);
+    });
+    pickBatchBtn.addEventListener("click", function () { showBatchView(); });
+    batchViewEl.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-batch]");
+      if (!btn) return;
+      unlockAudio();
+      playSfx("sfxTap");
+      startRound(btn.getAttribute("data-batch"), true);
+    });
+
+    let coverFinished = false;
+    let introStarted = false;
+    let introToken = 0;
+
+    function finishCoverAndEnter() {
+      if (coverFinished) return;
+      coverFinished = true;
+      if (introAudio) { try { introAudio.pause(); } catch (err) {} }
+      coverViewEl.classList.add("hidden");
+      wrapEl.classList.remove("hidden");
+      document.documentElement.classList.remove("cover-page");
+      showBatchView();
+    }
+    function exitAfterIntro() { setTimeout(finishCoverAndEnter, INTRO_EXIT_MS); }
+    function setCoverPlaying(isPlaying) {
+      coverStartBtn.classList.toggle("is-playing", isPlaying);
+      coverStartBtn.classList.toggle("is-waiting", !isPlaying);
+      coverStartBtn.disabled = isPlaying;
+      coverStartBtn.textContent = isPlaying ? "Rumi 打氣緊…" : "點一下開始";
+    }
+    function isMp3ActuallyPlaying() {
+      return introAudio && !introAudio.paused && !introAudio.ended && introAudio.currentTime > 0;
+    }
+    function isSpeechActuallyPlaying() {
+      return ("speechSynthesis" in window) && window.speechSynthesis.speaking;
+    }
+    function playIntroSpeech(token) {
+      return new Promise(function (resolve) {
+        if (!("speechSynthesis" in window)) { resolve(false); return; }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(INTRO_LINE);
+        const voice = cachedVoice || pickCantoneseVoice();
+        if (voice) { utter.voice = voice; utter.lang = voice.lang || "zh-HK"; }
+        else utter.lang = "zh-HK";
+        utter.rate = 0.95;
+        utter.pitch = 1.15;
+        let settled = false;
+        function done(ok) { if (settled) return; settled = true; resolve(ok); }
+        utter.onend = function () { if (token === introToken) done(true); };
+        utter.onerror = function () { done(false); };
+        window.speechSynthesis.speak(utter);
+        setTimeout(function () {
+          if (isSpeechActuallyPlaying()) done(true);
+        }, 400);
+      });
+    }
+    async function startIntroFromGesture() {
+      if (coverFinished || introStarted) return;
+      introStarted = true;
+      introToken += 1;
+      const token = introToken;
+      unlockAudio();
+      refreshVoices();
+      setCoverPlaying(true);
+      let usedMp3 = false;
+      if (introAudio) {
+        try {
+          introAudio.currentTime = 0;
+          const p = introAudio.play();
+          if (p && p.then) await p;
+          usedMp3 = isMp3ActuallyPlaying() || (introAudio.currentTime > 0 && !introAudio.paused);
+        } catch (err) {
+          usedMp3 = false;
+        }
+      }
+      if (usedMp3) {
+        const onEnd = function () {
+          introAudio.removeEventListener("ended", onEnd);
+          if (token === introToken && !coverFinished) exitAfterIntro();
+        };
+        introAudio.addEventListener("ended", onEnd);
+        return;
+      }
+      const speechOk = await playIntroSpeech(token);
+      if (coverFinished || token !== introToken) return;
+      if (speechOk) {
+        const waitEnd = function () {
+          if (coverFinished || token !== introToken) return;
+          if (!isSpeechActuallyPlaying()) exitAfterIntro();
+          else setTimeout(waitEnd, 200);
+        };
+        setTimeout(waitEnd, 800);
+      } else {
+        exitAfterIntro();
+      }
+    }
+    coverStartBtn.addEventListener("click", function (e) { e.stopPropagation(); startIntroFromGesture(); });
+    coverViewEl.addEventListener("click", function () { startIntroFromGesture(); });
+
+    if (window.AveryRecognizer) {
+      window.AveryRecognizer.load("recognize-model.json", "recognize-model.bin").then(function (ok) {
+        recognizerOk = !!ok;
+        if (phase === "writing") setPhase("writing");
+      });
+    }
+  </script>
+</body>
+</html>

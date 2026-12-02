@@ -1,0 +1,4 @@
+fonts/avery-serif.woff is a subset of Noto Serif CJK TC
+(SIL Open Font License 1.1), containing only the 89 characters
+used in this practice set. Copyright 2014-2020 Adobe (Noto).
+https://github.com/notofonts/noto-cjk

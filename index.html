@@ -11,14 +11,14 @@
   <meta property="og:title" content="Avery，一定得！｜動詞默詞語" />
   <meta property="og:url" content="https://hongchongip.github.io/avery-dc-cfcfb1d227854f82043a/" />
   <meta property="og:description" content="Avery 動詞默詞語，一共 43 個：廣東話讀出，寫喺格仔度，做完出 100 分。" />
-  <meta property="og:image" content="https://hongchongip.github.io/avery-dc-cfcfb1d227854f82043a/og-cover-avery.jpg?v=3" />
+  <meta property="og:image" content="https://hongchongip.github.io/avery-dc-cfcfb1d227854f82043a/og-cover-avery.jpg?v=4" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Avery，一定得！｜動詞默詞語" />
   <meta name="twitter:description" content="Avery 動詞默詞語，一共 43 個：廣東話讀出，寫喺格仔度，做完出 100 分。" />
-  <meta name="twitter:image" content="https://hongchongip.github.io/avery-dc-cfcfb1d227854f82043a/og-cover-avery.jpg?v=3" />
+  <meta name="twitter:image" content="https://hongchongip.github.io/avery-dc-cfcfb1d227854f82043a/og-cover-avery.jpg?v=4" />
   <style>
     @font-face {
       font-family: "AverySerif";
@@ -365,12 +365,13 @@
 </head>
 <body>
   <section id="coverView" class="cover-view" aria-label="開場封面">
-    <img class="cover-art" src="og-cover-avery.jpg?v=3" alt="Rumi 為 Avery 打氣" />
+    <img class="cover-art" src="og-cover-avery.jpg?v=4" alt="Rumi 為 Avery 打氣" />
     <div class="cover-bottom">
       <div class="cover-kicker">動詞默詞語</div>
       <button id="coverStartBtn" class="cover-start-btn is-waiting" type="button">點一下開始</button>
     </div>
-    <audio id="introAudio" src="rumi-intro.mp3" preload="auto" playsinline></audio>
+    <audio id="introAudio" src="rumi-intro.mp3?v=2" preload="auto" playsinline></audio>
+    <audio id="voicePlayer" preload="auto" playsinline></audio>
   </section>
 
   <main id="wrap" class="wrap hidden">
@@ -386,7 +387,7 @@
     <section id="batchView" class="batch-view" aria-label="揀練習範圍">
       <div class="batch-lead">
         <h2>今次默邊一組？</h2>
-        <p>一次默十個左右會更容易完成。詞語跟練習紙次序。</p>
+        <p>一次默十個左右會更容易完成。每次都會打亂次序。</p>
       </div>
       <button class="batch-btn" type="button" data-batch="0-10">第 1–10 個</button>
       <button class="batch-btn" type="button" data-batch="10-20">第 11–20 個</button>
@@ -441,7 +442,7 @@
 
     <section id="resultsView" class="results-view hidden" aria-label="測驗結果">
       <article class="score-poster" aria-labelledby="scoreKicker scoreValue">
-        <img class="poster-art" src="rumi-score-poster.jpg" alt="Rumi 同小白兔一齊為 Avery 打氣" />
+        <img class="poster-art" src="rumi-score-poster.jpg?v=2" alt="Rumi 同小白兔一齊為 Avery 打氣" />
         <div class="poster-frame" aria-hidden="true"></div>
         <div class="poster-overlay">
           <div class="poster-badge">✦ Avery 成績證書 ✦</div>
@@ -608,12 +609,62 @@
       window.speechSynthesis.onvoiceschanged = refreshVoices;
     }
 
+    function recordedSrcFor(text, rate) {
+      const r = (rate != null) ? rate : speechRate;
+      const slow = r <= 0.55;
+      if (text === INTRO_LINE) return "rumi-intro.mp3?v=2";
+      if (text === "嘩！你真係好叻呀，Avery！") return "voice/cheer-high.mp3?v=1";
+      if (text === "Avery，你已經做得好好，你下次可以再好啲㗎！") return "voice/cheer-mid.mp3?v=1";
+      if (text === "Avery，下次再加油，你一定得的！") return "voice/cheer-low.mp3?v=1";
+      const idx = WORDS.indexOf(text);
+      if (idx < 0) return null;
+      const n = String(idx + 1).padStart(2, "0");
+      return "voice/w" + n + (slow ? "-slow" : "") + ".mp3?v=1";
+    }
+    function stopRecordedVoice() {
+      const a = document.getElementById("voicePlayer");
+      if (!a) return;
+      try {
+        a.pause();
+        a.onended = null;
+        a.onerror = null;
+      } catch (err) {}
+    }
+    function playRecorded(src, onend) {
+      const a = document.getElementById("voicePlayer");
+      if (!a) return false;
+      stopRecordedVoice();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      a.muted = false;
+      a.volume = 1;
+      a.src = src;
+      let settled = false;
+      function done() {
+        if (settled) return;
+        settled = true;
+        if (onend) onend();
+      }
+      a.onended = done;
+      a.onerror = done;
+      try {
+        const p = a.play();
+        if (p && p.catch) p.catch(function () { done(); });
+        return true;
+      } catch (err) {
+        done();
+        return false;
+      }
+    }
     function speakCantonese(text, opts) {
+      const rate = (opts && opts.rate != null) ? opts.rate : speechRate;
+      const src = recordedSrcFor(text, rate);
+      if (src) return playRecorded(src, opts && opts.onend);
       if (!("speechSynthesis" in window)) {
         if (noticeEl) noticeEl.textContent = "呢部電話暫時讀唔到廣東話，可以由家長讀出嚟。";
         return false;
       }
       window.speechSynthesis.cancel();
+      stopRecordedVoice();
       const utter = new SpeechSynthesisUtterance(text);
       const voice = cachedVoice || pickCantoneseVoice();
       if (voice) {
@@ -622,7 +673,7 @@
       } else {
         utter.lang = "zh-HK";
       }
-      utter.rate = (opts && opts.rate != null) ? opts.rate : speechRate;
+      utter.rate = rate;
       utter.pitch = (opts && opts.pitch) || 1;
       if (opts && opts.onend) {
         utter.onend = opts.onend;
@@ -660,7 +711,7 @@
     function unlockAudio() {
       if (audioUnlocked) return;
       audioUnlocked = true;
-      ["sfxCorrect","sfxWrong","sfxCoin","sfxStreak","sfxBox","sfxComplete","sfxTap"].forEach(function (id) {
+      ["sfxCorrect","sfxWrong","sfxCoin","sfxStreak","sfxBox","sfxComplete","sfxTap","voicePlayer"].forEach(function (id) {
         const a = document.getElementById(id);
         if (!a) return;
         a.muted = true;

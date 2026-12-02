@@ -1215,8 +1215,8 @@
     function setCoverPlaying(isPlaying) {
       coverStartBtn.classList.toggle("is-playing", isPlaying);
       coverStartBtn.classList.toggle("is-waiting", !isPlaying);
-      coverStartBtn.disabled = isPlaying;
-      coverStartBtn.textContent = isPlaying ? "Rumi 打氣緊…" : "點一下開始";
+      coverStartBtn.disabled = false;
+      coverStartBtn.textContent = isPlaying ? "點一下進入練習" : "點一下開始";
     }
     function isMp3ActuallyPlaying() {
       return introAudio && !introAudio.paused && !introAudio.ended && introAudio.currentTime > 0;
@@ -1244,8 +1244,33 @@
         }, 400);
       });
     }
+    function armIntroExit(token) {
+      let done = false;
+      let timer = 0;
+      function go() {
+        if (done) return;
+        done = true;
+        if (introAudio) {
+          introAudio.removeEventListener("ended", go);
+          introAudio.removeEventListener("error", go);
+        }
+        clearTimeout(timer);
+        if (token === introToken && !coverFinished) exitAfterIntro();
+      }
+      if (introAudio) {
+        introAudio.addEventListener("ended", go);
+        introAudio.addEventListener("error", go);
+        if (introAudio.ended) { go(); return; }
+      }
+      const dur = (introAudio && isFinite(introAudio.duration) && introAudio.duration > 0) ? introAudio.duration : 5;
+      timer = setTimeout(go, Math.round(dur * 1000) + 800);
+    }
     async function startIntroFromGesture() {
-      if (coverFinished || introStarted) return;
+      if (coverFinished) return;
+      if (introStarted) {
+        finishCoverAndEnter();
+        return;
+      }
       introStarted = true;
       introToken += 1;
       const token = introToken;
@@ -1258,17 +1283,14 @@
           introAudio.currentTime = 0;
           const p = introAudio.play();
           if (p && p.then) await p;
-          usedMp3 = isMp3ActuallyPlaying() || (introAudio.currentTime > 0 && !introAudio.paused);
+          usedMp3 = true;
         } catch (err) {
-          usedMp3 = false;
+          usedMp3 = isMp3ActuallyPlaying();
         }
       }
+      if (coverFinished || token !== introToken) return;
       if (usedMp3) {
-        const onEnd = function () {
-          introAudio.removeEventListener("ended", onEnd);
-          if (token === introToken && !coverFinished) exitAfterIntro();
-        };
-        introAudio.addEventListener("ended", onEnd);
+        armIntroExit(token);
         return;
       }
       const speechOk = await playIntroSpeech(token);
@@ -1280,6 +1302,9 @@
           else setTimeout(waitEnd, 200);
         };
         setTimeout(waitEnd, 800);
+        setTimeout(function () {
+          if (token === introToken && !coverFinished) exitAfterIntro();
+        }, 6000);
       } else {
         exitAfterIntro();
       }
